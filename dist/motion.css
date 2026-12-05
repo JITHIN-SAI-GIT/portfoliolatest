@@ -1,0 +1,72 @@
+/* The résumé enters like a fresh sheet. Navigation stays native. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  ::view-transition-old(root) { animation: page-recede 340ms ease-out both; }
+  ::view-transition-new(root) { animation: page-uncover 460ms cubic-bezier(.22,.68,.21,1) both; }
+  @keyframes page-recede { to { opacity: .55; transform: translateY(-8px); } }
+  @keyframes page-uncover { from { clip-path: inset(0 0 100%); } to { clip-path: inset(0); } }
+
+  /* Keep focus and Escape under the native dialog's control. */
+  #case { opacity: 0; transform: translateY(14px); }
+  #case[open] { opacity: 1; transform: translateY(0); }
+  #case { transition: opacity 180ms ease-out, transform 260ms cubic-bezier(.2,.75,.2,1); }
+  @supports (transition-behavior: allow-discrete) {
+    #case { transition: opacity 180ms ease-out, transform 260ms cubic-bezier(.2,.75,.2,1),
+      display 260ms allow-discrete, overlay 260ms allow-discrete; }
+    #case::backdrop { background-color: transparent; transition: background-color 220ms, display 260ms allow-discrete, overlay 260ms allow-discrete; }
+    #case[open]::backdrop { background-color: rgb(0 0 0 / .8); }
+  }
+  @starting-style {
+    #case[open] { opacity: 0; transform: translateY(18px); }
+    #case[open]::backdrop { background-color: transparent; }
+  }
+
+  @supports (animation-timeline: view()) {
+    .section > h2, .bio-grid h2, .learning-grid h2, .project-info {
+      animation: rise-into-view linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 90%;
+    }
+    @keyframes rise-into-view {
+      from { opacity: .55; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .section .cap { position: relative; border-top-color: transparent; }
+    .section .cap::before {
+      content: ''; position: absolute; inset: -1px 0 auto; height: 1px;
+      background: currentColor; opacity: .55; transform-origin: left;
+      animation: draw-rule linear both; animation-timeline: view();
+      animation-range: entry 0% cover 20%;
+    }
+    @keyframes draw-rule { from { transform: scaleX(.08); } to { transform: scaleX(1); } }
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .hero { view-timeline-name: --hero-exit; }
+    .hero .object {
+      animation: sculpture-depth linear both;
+      animation-timeline: --hero-exit;
+      animation-range: exit 0% exit 100%;
+    }
+    @keyframes sculpture-depth {
+      from { transform: translateY(0) rotate(0deg); }
+      to { transform: translateY(18%) rotate(-8deg); }
+    }
+
+    .project { view-timeline-name: --project-entry; }
+    .project .frame {
+      --edge: 0 6% 0 0;
+      animation: project-unfold linear both;
+      animation-timeline: --project-entry;
+      animation-range: entry 0% entry 85%;
+    }
+    .project:nth-child(even) .frame { --edge: 0 0 0 6%; }
+    @keyframes project-unfold {
+      from { clip-path: inset(var(--edge)); translate: 0 26px; }
+      to { clip-path: inset(0); translate: 0 0; }
+    }
+    .project:focus-within .frame { animation: none; }
+  }
+}

@@ -1,0 +1,282 @@
+{
+  "name": "Jithin Sai",
+  "location": "Visakhapatnam, India",
+  "degree": "B.Tech in Artificial Intelligence and Machine Learning",
+  "university": "Malla Reddy University",
+  "intro": "AI & machine learning student exploring software systems and cloud infrastructure.",
+  "bio": "I’m Jithin, a B.Tech student at Malla Reddy University in Hyderabad. I’m interested in the decisions behind software: what a model can recognise, how an application uses its output, and where that application runs.",
+  "portrait": "assets/jithin-sai.jpeg",
+  "skills": [
+    [
+      "Artificial intelligence",
+      "Image recognition · Model selection"
+    ],
+    [
+      "Machine learning",
+      "Data preparation · Recommendation systems"
+    ],
+    [
+      "Cloud infrastructure",
+      "Oracle Cloud Infrastructure · Cloud fundamentals"
+    ],
+    [
+      "Software engineering",
+      "C++ · Data structures & algorithms"
+    ]
+  ],
+  "learning": "I’m studying Oracle Cloud Infrastructure alongside data structures in C++ and project-based machine learning.",
+  "certifications": [
+    "NPTEL Cloud Computing (80%)",
+    "NPTEL Computer Networks (61%)",
+    "NPTEL Operating Systems Fundamentals, IIT Kharagpur (64%)"
+  ],
+  "achievements": [
+    "Dev Foundry Hub Lead, Microsoft Learn Student Chapter at Malla Reddy University.",
+    "Team participant in Agentathon, a 36-hour AI hackathon."
+  ],
+  "email": "raavijithinsai@gmail.com",
+  "links": [
+    {
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/in/ravi-jithinsai-b146a032a/"
+    },
+    {
+      "label": "GitHub",
+      "url": "https://github.com/JITHIN-SAI-GIT"
+    }
+  ],
+  "resume": "assets/Jithin-Sai-Resume.pdf",
+  "projects": [
+    {
+      "id": "advision-ai",
+      "title": "AdVision AI",
+      "discipline": "AI / Full-stack development",
+      "image": "assets/advision-ai-screen.webp",
+      "alt": "AdVision AI homepage with an advertisement performance prediction panel",
+      "url": "https://advision-frontend-sp5j.onrender.com/",
+      "summary": "Compare image and video ads before launch using predicted click-through, engagement and conversion rates.",
+      "sections": [
+        [
+          "Problem",
+          "Compare creatives before committing campaign spend."
+        ],
+        [
+          "Creative analysis",
+          "Creators can compare multiple advertisements, explore ad-specific hashtag recommendations and review suggestions for improving each creative."
+        ],
+        [
+          "Implementation",
+          "The React and TypeScript frontend uses Vite and Tailwind CSS. A Node.js and Express API connects to MongoDB Atlas. Python, FastAPI, OpenCV and scikit-learn support the analysis, with Google Gemini API integration. The application is deployed on Render."
+        ],
+        [
+          "Engineering challenge",
+          "Optimized video processing for resource-constrained cloud deployment."
+        ]
+      ],
+      "tags": [
+        "AI/ML",
+        "Full Stack",
+        "Python"
+      ],
+      "stack": [
+        "React",
+        "TypeScript",
+        "Vite",
+        "Tailwind CSS",
+        "Node.js",
+        "Express",
+        "MongoDB",
+        "FastAPI",
+        "Python",
+        "OpenCV",
+        "scikit-learn",
+        "Gemini API",
+        "Machine learning",
+        "Render"
+      ],
+      "flow": [
+        "React presents the ad inputs and comparison results.",
+        "Express connects the application to MongoDB Atlas.",
+        "FastAPI, OpenCV and scikit-learn support creative analysis. Gemini supplies optimization suggestions."
+      ]
+    },
+    {
+      "id": "wanderlust",
+      "title": "Wanderlust",
+      "discipline": "Full-stack development",
+      "image": "assets/wanderlust-screen.webp",
+      "alt": "Wanderlust travel listings with destination photos, categories and nightly prices",
+      "url": "https://wanderlust-ee5y.onrender.com/listings",
+      "summary": "Browse travel destinations and create, edit or manage a listing.",
+      "sections": [
+        [
+          "Problem",
+          "Manage destination listings consistently as owners edit their content."
+        ],
+        [
+          "Listing workflow",
+          "Visitors can explore destinations by category and see nightly prices. The listing workflow supports creating, reading, updating and deleting destination records."
+        ],
+        [
+          "Implementation",
+          "Express routes handle requests and validation. EJS renders pages on the server, Bootstrap and CSS adapt them to screen size, and Mongoose manages records in MongoDB."
+        ]
+      ],
+      "tags": [
+        "Full Stack",
+        "Web Development"
+      ],
+      "stack": [
+        "EJS",
+        "Bootstrap",
+        "CSS",
+        "Mongoose",
+        "MongoDB",
+        "Express",
+        "Node.js",
+        "REST APIs",
+        "Render"
+      ],
+      "flow": [
+        "EJS renders responsive travel listings.",
+        "Express validates inputs and routes listing operations.",
+        "Mongoose persists listing records in MongoDB."
+      ]
+    },
+    {
+      "id": "jhansi-fashion-studio",
+      "title": "Jhansi Fashion Studio",
+      "discipline": "Freelance / Photography",
+      "image": "assets/jhansi-fashion-studio-screen.webp",
+      "alt": "Jhansi Fashion Studio homepage with photography services and a session booking button",
+      "url": "https://jhansi-fashion-studio-ddx1.onrender.com/",
+      "summary": "A photography studio portfolio that brings service discovery, client inquiries and session bookings together.",
+      "sections": [
+        [
+          "Problem",
+          "Connect photography service discovery, bookings and studio administration."
+        ],
+        [
+          "Studio services",
+          "Clients can explore pre-wedding and post-wedding shoots, banner design and event coverage before making an inquiry or booking a session."
+        ],
+        [
+          "Implementation",
+          "A responsive React interface connects to REST APIs built with Node.js and Express. MongoDB stores service information, client inquiries and bookings."
+        ]
+      ],
+      "tags": [
+        "Full Stack",
+        "Web Development"
+      ],
+      "stack": [
+        "React",
+        "Node.js",
+        "Express",
+        "MongoDB",
+        "REST APIs",
+        "Cloudinary",
+        "Render"
+      ],
+      "flow": [
+        "React presents services, ratings and booking forms.",
+        "Express and Node.js handle bookings and service administration.",
+        "MongoDB stores studio records. Cloudinary manages uploaded images."
+      ]
+    },
+    {
+      "id": "expiry-eye",
+      "title": "ExpiryEye",
+      "discipline": "Inventory management",
+      "image": "assets/expiry-eye-screen.webp",
+      "alt": "ExpiryEye inventory dashboard showing expiry alerts, stock summaries and discount controls",
+      "url": "https://expireyeye-pqoq.onrender.com/",
+      "summary": "Track grocery inventory and see which products need attention before they expire.",
+      "sections": [
+        [
+          "Problem",
+          "Identify stock approaching expiry while managing grocery inventory."
+        ],
+        [
+          "Inventory workflow",
+          "Store owners can add products, monitor stock and review expiry alerts. The dashboard brings urgent actions and products expiring this week into one view."
+        ],
+        [
+          "Implementation",
+          "The application uses MongoDB, Express, React and Node.js. AI-powered assistance supports grocery management and decisions about expiring stock."
+        ]
+      ],
+      "tags": [
+        "Full Stack",
+        "AI/ML",
+        "Python"
+      ],
+      "stack": [
+        "React",
+        "Node.js",
+        "Express",
+        "MongoDB",
+        "Python",
+        "Machine learning",
+        "REST APIs",
+        "Render"
+      ],
+      "flow": [
+        "React displays stock, expiry dates and urgent actions.",
+        "Authenticated backend APIs handle inventory records.",
+        "MongoDB stores product data. Machine learning supports expiry monitoring."
+      ]
+    }
+  ],
+  "birthDate": "2007-01-19",
+  "phone": "9398015180",
+  "city": "Visakhapatnam",
+  "availability": "Ready",
+  "degreeLabel": "B.Tech",
+  "technology": {
+    "Languages": [
+      "C++",
+      "Python",
+      "JavaScript",
+      "TypeScript"
+    ],
+    "Frontend": [
+      "React",
+      "HTML",
+      "CSS",
+      "Tailwind CSS",
+      "Vite",
+      "EJS",
+      "Bootstrap"
+    ],
+    "Backend": [
+      "Node.js",
+      "Express",
+      "FastAPI",
+      "REST APIs",
+      "Mongoose"
+    ],
+    "Databases": [
+      "MongoDB",
+      "MySQL",
+      "Supabase"
+    ],
+    "AI & ML": [
+      "Machine learning",
+      "OpenCV",
+      "scikit-learn",
+      "Gemini API"
+    ],
+    "Tools": [
+      "Git",
+      "GitHub",
+      "Postman"
+    ],
+    "Cloud": [
+      "Render",
+      "Vercel",
+      "Cloudinary",
+      "Oracle Cloud Infrastructure"
+    ]
+  }
+}

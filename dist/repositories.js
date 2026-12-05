@@ -1,0 +1,8 @@
+export async function mount(profile,onItems){
+ const state=document.querySelector('#repo-state'),list=document.querySelector('#repo-list'),retry=document.querySelector('#retry'),owner=new URL(profile).pathname.split('/')[1],key='public-repos:'+owner;
+ let cached;try{cached=JSON.parse(localStorage.getItem(key));}catch{}
+ function show(items){list.replaceChildren();for(const r of items){const row=document.createElement('article'),a=document.createElement('a'),span=document.createElement('span');a.href=profile+'/'+encodeURIComponent(r.name);a.textContent=r.name;span.textContent=[r.language,r.stargazers_count+' stars','Pushed '+r.pushed_at.slice(0,10)].filter(Boolean).join(' · ');row.append(a,span);list.append(row);}onItems(items);}
+ async function load(force=false){retry.hidden=true;if(cached&&Array.isArray(cached.items)){show(cached.items);if(!force&&Date.now()-cached.time<900000){state.textContent='Recent public repositories · cached within 15 minutes';return;}}
+ state.textContent='Loading public repositories…';try{const res=await fetch('https://api.github.com/users/'+encodeURIComponent(owner)+'/repos?sort=pushed&direction=desc&per_page=6',{signal:AbortSignal.timeout(7500)});if(!res.ok)throw Error();const items=await res.json();show(items);cached={time:Date.now(),items};try{localStorage.setItem(key,JSON.stringify(cached));}catch{}state.textContent=items.length?'Recent public repositories, ordered by last push.':'No public repositories returned.';}catch{state.textContent=cached?'GitHub is unavailable. Showing the last saved list.':'GitHub is unavailable. Use the profile link below.';retry.hidden=false;}}
+ retry.onclick=()=>load(true);await load();
+}
